@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Seat Allocation System - Booking</title>
+    <meta name="description" content="Search contiguous seats and make a booking atomically. Prevent double booking instantly.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo" id="logoLink">
+                <i>🎬</i> CineAlloc
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" id="navHome">Home</a></li>
+                    <li><a href="seatmap.html" id="navSeatmap">Seat Map</a></li>
+                    <li><a href="booking.html" class="active" id="navBooking">Book Seats</a></li>
+                    <li><a href="dashboard.html" id="navDashboard">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <h1>Secure Your Tickets</h1>
+            <p>Find consecutive seats dynamically or select them manually from the interactive map below.</p>
+        </div>
+
+        <div class="booking-container">
+            <!-- Left Side: Forms and Interactive Map -->
+            <div style="display: flex; flex-direction: column; gap: 2rem;">
+                
+                <!-- Search Contiguous Seats Section -->
+                <div class="glass-card" id="searchSeatsCard">
+                    <h2 style="font-size: 1.4rem; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <span>🔍</span> Smart Contiguous Seat Search
+                    </h2>
+                    <div class="search-controls">
+                        <div class="form-group">
+                            <label for="numSeats">Number of Seats *</label>
+                            <input type="number" id="numSeats" min="1" max="10" value="2" placeholder="e.g. 4">
+                        </div>
+                        <div class="form-group">
+                            <label for="preferredRow">Preferred Row (Optional)</label>
+                            <select id="preferredRow">
+                                <option value="">Any Row (A - H)</option>
+                                <option value="A">Row A</option>
+                                <option value="B">Row B</option>
+                                <option value="C">Row C</option>
+                                <option value="D">Row D</option>
+                                <option value="E">Row E</option>
+                                <option value="F">Row F</option>
+                                <option value="G">Row G</option>
+                                <option value="H">Row H</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-accent" id="searchContiguousBtn">Find & Select</button>
+                    </div>
+                </div>
+
+                <!-- Customer Details Form -->
+                <form class="glass-card" id="bookingForm">
+                    <h2 style="font-size: 1.4rem; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <span>👤</span> Customer Reservation details
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label for="customerName">Full Name *</label>
+                        <input type="text" id="customerName" required placeholder="John Doe">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" required placeholder="john.doe@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" required placeholder="+1 (555) 019-2834">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="movieName">Select Movie *</label>
+                        <select id="movieName" required>
+                            <option value="Dune: Part Two">Dune: Part Two (2024)</option>
+                            <option value="Inception">Inception (2010)</option>
+                            <option value="Interstellar">Interstellar (2014)</option>
+                            <option value="Oppenheimer">Oppenheimer (2023)</option>
+                            <option value="Spider-Man: Across the Spider-Verse">Spider-Man: Across the Spider-Verse</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="showDate">Show Date *</label>
+                            <input type="date" id="showDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="showTime">Show Time *</label>
+                            <select id="showTime" required>
+                                <option value="12:00:00">12:00 PM</option>
+                                <option value="15:15:00">03:15 PM</option>
+                                <option value="18:30:00">06:30 PM</option>
+                                <option value="21:45:00">09:45 PM</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Mini seat map inside booking form -->
+                    <h3 style="font-size: 1.1rem; margin: 1.5rem 0 0.8rem; color: var(--text-muted);">
+                        Or tap individual seats below to fine-tune selection:
+                    </h3>
+                    <div style="background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 8px; border: var(--border-glass);">
+                        <div class="seating-grid" id="seatingGrid" style="transform: scale(0.9); transform-origin: center;">
+                            <!-- Seeded dynamically -->
+                        </div>
+                    </div>
+                </form>
+
+            </div>
+
+            <!-- Right Side: Sticky Booking Summary -->
+            <div>
+                <div class="glass-card summary-card" id="summaryCard" style="position: sticky; top: 100px;">
+                    <h2>Reservation Summary</h2>
+                    <div class="summary-details">
+                        <div class="summary-row">
+                            <span>Selected Movie:</span>
+                            <span id="summaryMovie">Dune: Part Two</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Seat Count:</span>
+                            <span id="summaryCount">0</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Seat Numbers:</span>
+                            <span id="summarySeats" style="color: var(--color-selected); font-weight: 600;">None</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Estimated Total:</span>
+                            <span id="summaryPrice">$0.00</span>
+                        </div>
+                    </div>
+                    <button type="submit" form="bookingForm" class="btn btn-primary" style="width: 100%; font-size: 1.1rem; padding: 1rem;" id="btnBookTicket">
+                        Confirm & Reserve Seats
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="mainFooter">
+        <p>&copy; 2026 CineAlloc Seat Allocation System. Built with Spring Boot 3 & Java 21.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Update summary card text dynamically when changing movie name in dropdown
+        document.getElementById('movieName').addEventListener('change', (e) => {
+            document.getElementById('summaryMovie').innerText = e.target.value;
+        });
+    </script>
+</body>
+</html>

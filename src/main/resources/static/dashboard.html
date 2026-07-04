@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Seat Allocation System - Dashboard</title>
+    <meta name="description" content="Track cinema room occupancy statistics and manage booking records in real-time.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo" id="logoLink">
+                <i>🎬</i> CineAlloc
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" id="navHome">Home</a></li>
+                    <li><a href="seatmap.html" id="navSeatmap">Seat Map</a></li>
+                    <li><a href="booking.html" id="navBooking">Book Seats</a></li>
+                    <li><a href="dashboard.html" class="active" id="navDashboard">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <h1>Cinema Analytics Dashboard</h1>
+            <p>Monitor real-time theatre seating capacity, occupancy rates, and reservation transaction logs.</p>
+        </div>
+
+        <!-- Metric Stat Cards -->
+        <section class="dashboard-grid" id="dashboardStats">
+            <div class="glass-card stat-card total" id="cardTotalSeats">
+                <div class="stat-label">Total Seats</div>
+                <div class="stat-value" id="totalSeatsVal">--</div>
+            </div>
+            <div class="glass-card stat-card booked" id="cardBookedSeats">
+                <div class="stat-label">Booked Seats</div>
+                <div class="stat-value" id="bookedSeatsVal">--</div>
+            </div>
+            <div class="glass-card stat-card available" id="cardAvailableSeats">
+                <div class="stat-label">Available Seats</div>
+                <div class="stat-value" id="availableSeatsVal">--</div>
+            </div>
+            <div class="glass-card stat-card occupancy" id="cardOccupancyRate">
+                <div class="stat-label">Occupancy Rate</div>
+                <div class="stat-value" id="occupancyVal">--%</div>
+            </div>
+        </section>
+
+        <!-- Visual Progress Card -->
+        <section class="glass-card occupancy-container" id="occupancyProgressCard">
+            <div class="progress-info">
+                <span>Theater Seating Fill Capacity</span>
+                <span id="occupancyProgressLabel" style="font-weight: 600; color: var(--primary);">Real-time Live Feed</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="occupancyProgress"></div>
+            </div>
+        </section>
+
+        <!-- Booking Log Table -->
+        <section class="glass-card table-card" id="recentBookingsCard">
+            <div class="table-header">
+                <h2>Recent Booking Transactions</h2>
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Sorted by newest bookings first</span>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Movie</th>
+                            <th>Show Time</th>
+                            <th>Allocated Seats</th>
+                            <th>Total Seats</th>
+                            <th>Booking Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTableBody">
+                        <tr>
+                            <td colspan="7" style="text-align: center; color: var(--text-muted);">Loading transactions...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer id="mainFooter">
+        <p>&copy; 2026 CineAlloc Seat Allocation System. Built with Spring Boot 3 & Java 21.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

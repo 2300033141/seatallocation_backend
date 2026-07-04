@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema Seat Allocation System - Home</title>
+    <meta name="description" content="Reserve the best seats for your next movie experience instantly. Real-time availability grid and smart contiguous seat allocation.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="index.html" class="logo" id="logoLink">
+                <i>🎬</i> CineAlloc
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active" id="navHome">Home</a></li>
+                    <li><a href="seatmap.html" id="navSeatmap">Seat Map</a></li>
+                    <li><a href="booking.html" id="navBooking">Book Seats</a></li>
+                    <li><a href="dashboard.html" id="navDashboard">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="heroSection">
+            <div class="hero-content">
+                <h1>Experience Movies <br><span>In Perfect Comfort</span></h1>
+                <p>Welcome to CineAlloc, the next-generation seat reservation system. View real-time seating charts, search for consecutive seats in the same row, and secure your tickets with zero double-booking hassle.</p>
+                <div class="hero-buttons">
+                    <a href="booking.html" class="btn btn-primary" id="btnHeroBook">Book Tickets Now</a>
+                    <a href="seatmap.html" class="btn btn-secondary" id="btnHeroSeatmap">View Seat Grid</a>
+                </div>
+            </div>
+            <div class="hero-image glass-card" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 300px; background: linear-gradient(135deg, rgba(255, 42, 59, 0.1), rgba(108, 51, 242, 0.15));">
+                <span style="font-size: 5rem; margin-bottom: 1rem; filter: drop-shadow(0 0 15px var(--primary));">🎟️</span>
+                <h3 style="font-size: 1.5rem; text-align: center; margin-bottom: 0.5rem;">Interactive Allocation</h3>
+                <p style="color: var(--text-muted); text-align: center; font-size: 0.9rem; max-width: 300px;">Click, select, and block seats atomically in real time.</p>
+            </div>
+        </section>
+
+        <section class="features-grid" id="featuresGrid">
+            <div class="glass-card feature-card" id="featureCardRealtime">
+                <div class="feature-icon">📊</div>
+                <h3>Real-Time Layout</h3>
+                <p>Get up-to-the-second seat maps showing available, booked, and blocked seats before purchasing.</p>
+            </div>
+            <div class="glass-card feature-card" id="featureCardSmart">
+                <div class="feature-icon">🔍</div>
+                <h3>Contiguous Search</h3>
+                <p>Specify seat quantity and optional row preferences. Our algorithm instantly finds contiguous rows.</p>
+            </div>
+            <div class="glass-card feature-card" id="featureCardAtomic">
+                <div class="feature-icon">🔒</div>
+                <h3>Atomic Checkout</h3>
+                <p>Prevent double booking under high demand. Safe database transactions keep reservations secure.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer id="mainFooter">
+        <p>&copy; 2026 CineAlloc Seat Allocation System. Built with Spring Boot 3 & Java 21.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
